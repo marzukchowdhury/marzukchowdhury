@@ -25,16 +25,32 @@ The AI part of the system is public here: **[writehumanly-ai](https://github.com
 - Hard budgets on steps, tokens, dollars and time, with replayable trajectories and screenshots for every step
 - Eval suite of 7 deterministic tasks, including a prompt-injection trap, that tracks false-success rate; 39 offline tests
 
-**[Pyxi](https://github.com/marzukchowdhury/Pyxi)** ([pyxi-site.vercel.app](https://pyxi-site.vercel.app)) is a little firefly on your desktop that sees your screen, talks with you, points at things, does the clicking when you let it, and explains in 3D. Browser work is handed to Otto.
+**[Pyxi](https://github.com/marzukchowdhury/Pyxi)** ([heypyxi.com](https://heypyxi.com)) is a little firefly on your desktop that sees your screen, talks with you, points at things, does the clicking when you let it, and explains in 3D. Browser work is handed to Otto.
 
 - Electron overlay with a React Three Fiber 3D layer; the model writes a typed scene spec, never code
 - Drives your real mouse and keyboard only after you press Allow; bookings stop before payment and never pay
 - Named agent teammates with handoffs (Scout, Quill, Sketch), Ghost Walkthroughs that replay any browser job as a tutorial, and an opt-in Memory Palace
 - 105 offline backend tests and 20 renderer tests; one-click Windows installer with a free beta that needs no API key
 
+## More AI projects
+
+**[SolomindLM](https://github.com/samintisar/SolomindLM)** ([solomindlm.com](https://www.solomindlm.com)) is an open-source AI research platform I work on with [Samin Tisar](https://github.com/samintisar). Collect sources, chat with them with citations, and turn them into reports, study material and audio.
+
+- Wrote the prompts behind the Studio features: reports, flashcards, quizzes, mind maps, infographics and podcast-style audio overviews
+- Tuned the LLM outputs and the generation pipeline for structure and quality
+- Worked on source ingestion for PDFs, images, audio and web pages, so uploaded material becomes content the AI can search and cite
+- Worked on the RAG chat: streaming answers with citations, @mentions of specific sources, multi-step deep research and literature reviews
+
+**RaidWorthy Clip Engine** (private repository) is a local AI video pipeline for RaidWorthy, a streamer-clipping brand I co-run. It turns a 4 to 5 hour stream into ranked, ready-to-post vertical Shorts.
+
+- Scores moments from loudness, reaction words, speech rate and chat-replay spikes, then Gemini picks the winners and writes hooks
+- AI reframing detects the facecam for a split layout and, on IRL streams, learns the streamer's face and follows it with smooth pans
+- Word-by-word animated captions, an AI narrator, dubbing into 10 languages, and a Gemini safety check on every clip before approval
+- Runs entirely on a local GPU with Python, FFmpeg and faster-whisper, plus a browser-based studio to review, edit and approve
+
 ## Tools I use
 
-TypeScript · Node.js · Python · Next.js · Playwright · LangGraph · Electron · Convex · Stripe · REST APIs and webhooks · Vitest · PyTorch · Hugging Face (PEFT, TRL) · OpenAI, Gemini and open models · Claude Code daily
+TypeScript · Node.js · Python · Next.js · Playwright · LangGraph · Electron · Convex · Stripe · RAG · FFmpeg · faster-whisper · REST APIs and webhooks · Vitest · PyTorch · Hugging Face (PEFT, TRL) · OpenAI, Gemini and open models · Claude Code daily
 
 ## Get in touch
 
