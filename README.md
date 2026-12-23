@@ -1,59 +1,70 @@
-# Hi, I'm Marzuk 👋
+[![Marzuk Haider Chowdhury · Applied AI Engineer in Coquitlam, BC](assets/aurora.svg)](https://marzuk-portfolio.vercel.app/engineering)
 
-Applied AI engineer in Coquitlam, BC, Canada. I build LLM products where the model proposes and deterministic code decides.
+<p align="center">
+  <a href="https://marzuk-portfolio.vercel.app/engineering"><strong>Engineering portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://marzuk-portfolio.vercel.app/Marzuk-Haider-Chowdhury-AI-Engineer-Resume.pdf">Résumé</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/marzuk-chowdhury-741a951b7/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="mailto:marzukchowdhury23@gmail.com">Email</a>
+</p>
 
-Before engineering, I spent 8+ years running finance operations, leading a team that processed close to 4,000 invoices a month. That background shapes how I build: accuracy first, every number traceable.
+I’m Marzuk, an applied AI engineer. I built and run **[WriteHumanly](https://www.write-humanly.com/)**, an AI humanizer with **120+ paying customers**, and **[Pyxi](https://www.heypyxi.com/)**, an AI assistant for Windows that sees your screen, talks you through tasks and works across apps with your permission.
 
-## Featured project: WriteHumanly
+[![WriteHumanly · AI humanizer · 120+ paying customers. “We carried out repairs on 73 bicycles” becomes “We fixed 73 bikes.”](assets/writehumanly.svg)](https://marzuk-portfolio.vercel.app/engineering#write)
 
-**[write-humanly.com](https://www.write-humanly.com)** is a live, paid SaaS I built alone in 2026. It rewrites AI-generated drafts so they read naturally, without changing the facts.
+**WriteHumanly rewrites AI-generated drafts to sound natural in your own voice.** It aims to reduce the chance of being flagged by AI detectors while preserving your meaning, facts, citations and tone.
 
-The AI part of the system is public here: **[writehumanly-ai](https://github.com/marzukchowdhury/writehumanly-ai)**
+I built WriteHumanly solo, from the editor and Stripe subscriptions to the TypeScript checks that guard each rewrite. “Carried out repairs on” can become “fixed.” The 73 bikes have to stay 73.
 
-- **Fact-integrity gate:** deterministic checks reject any output that changes numbers, dates, names or amounts.
-- **Verify-and-repair loop:** generate candidates across several models, score them, repair only the flagged sentences, and fall back to a verified result on any failure.
-- **Evaluation first:** found the in-house scorer agreed with ground truth only 47-61% of the time, then moved release decisions to ground-truth evals backed by 290+ tests.
-- **Fine-tuning:** QLoRA on Qwen3-4B-Base on a single 8 GB GPU cut the detector AI-score from 65.6% to 20.6% (11.1% with best-of-4 sampling).
-- **Cost:** found one vendor was 94-97% of serving cost and restructured the pipeline around a single verification call.
+[Try the editing demo](https://marzuk-portfolio.vercel.app/engineering#write) · [Read the AI code](https://github.com/marzukchowdhury/writehumanly-ai) · [Inspect the fact checks](https://github.com/marzukchowdhury/writehumanly-ai/blob/main/lib/fact-integrity.ts)
 
-## AI agents
+<details>
+<summary><strong>Inside WriteHumanly</strong> · Why I stopped trusting my own scorer</summary>
 
-**[Otto](https://github.com/marzukchowdhury/otto)** is an open-source browser agent. Give it a goal and it plans, opens a real browser, navigates, reads and fills forms, narrating every step.
+When I asked my local scorer and an external detector to choose between two drafts, they agreed only **47–61%** of the time. Calling the detector for every draft was expensive. It accounted for **94–97%** of serving cost.
 
-- LangGraph state machine (plan, observe, decide, act, replan) driving Playwright
-- Guardrails enforced in code: domain allowlists at the network layer, no typing into password or card fields, approval before submit, send or pay
-- Hard budgets on steps, tokens, dollars and time, with replayable trajectories and screenshots for every step
-- Eval suite of 7 deterministic tasks, including a prompt-injection trap, that tracks false-success rate; 39 offline tests
+I now use the local scorer to narrow the field, then ask the detector which sentences need attention. If a targeted edit breaks a fact check or fails to improve the score, the previous version wins.
 
-**[Pyxi](https://github.com/marzukchowdhury/Pyxi)** ([heypyxi.com](https://heypyxi.com)) is a little firefly on your desktop that sees your screen, talks with you, points at things, does the clicking when you let it, and explains in 3D. Browser work is handed to Otto.
+In a separate experiment, I fine-tuned Qwen3-4B with QLoRA on one 8 GB GPU. An LLM judge found that only **4 of 24** rewrites preserved the original meaning. A minimal edit pass brought that to **22 of 24** on the same six essays.
 
-- Electron overlay with a React Three Fiber 3D layer; the model writes a typed scene spec, never code
-- Drives your real mouse and keyboard only after you press Allow; bookings stop before payment and never pay
-- Named agent teammates with handoffs (Scout, Quill, Sketch), Ghost Walkthroughs that replay any browser job as a tutorial, and an opt-in Memory Palace
-- 105 offline backend tests and 20 renderer tests; one-click Windows installer with a free beta that needs no API key
+[![Meaning preserved in a separate experiment. Before repair, 4 of 24 rewrites. After repair, 22 of 24.](assets/meaning.svg)](https://github.com/marzukchowdhury/writehumanly-ai/blob/main/docs/fine-tuning.md)
 
-## More AI projects
+[Decision log](https://github.com/marzukchowdhury/writehumanly-ai/blob/main/docs/decisions.md) · [Repair loop in TypeScript](https://github.com/marzukchowdhury/writehumanly-ai/blob/main/lib/humanize/v10-closed-loop.ts) · [Training notes](https://github.com/marzukchowdhury/writehumanly-ai/blob/main/docs/fine-tuning.md)
 
-**[SolomindLM](https://github.com/samintisar/SolomindLM)** ([solomindlm.com](https://www.solomindlm.com)) is an open-source AI research platform I work on with [Samin Tisar](https://github.com/samintisar). Collect sources, chat with them with citations, and turn them into reports, study material and audio.
+</details>
 
-- Wrote the prompts behind the Studio features: reports, flashcards, quizzes, mind maps, infographics and podcast-style audio overviews
-- Tuned the LLM outputs and the generation pipeline for structure and quality
-- Worked on source ingestion for PDFs, images, audio and web pages, so uploaded material becomes content the AI can search and cite
-- Worked on the RAG chat: streaming answers with citations, @mentions of specific sources, multi-step deep research and literature reviews
+[![Pyxi · AI assistant for Windows. Hold Ctrl and Alt and ask Pyxi to turn a spreadsheet into a report.](assets/pyxi.svg)](https://marzuk-portfolio.vercel.app/engineering#pyxi)
 
-**RaidWorthy Clip Engine** (private repository) is a local AI video pipeline for RaidWorthy, a streamer-clipping brand I co-run. It turns a 4 to 5 hour stream into ranked, ready-to-post vertical Shorts.
+**Hold <kbd>Ctrl</kbd> + <kbd>Alt</kbd> and tell Pyxi what you want done.** Ask it to total a budget in Google Sheets and draft a report in Google Docs, or play a song without leaving your work. If you’d rather do a task yourself, the firefly beside your cursor points to each control as Pyxi talks you through it.
 
-- Scores moments from loudness, reaction words, speech rate and chat-replay spikes, then Gemini picks the winners and writes hooks
-- AI reframing detects the facecam for a split layout and, on IRL streams, learns the streamer's face and follows it with smooth pans
-- Word-by-word animated captions, an AI narrator, dubbing into 10 languages, and a Gemini safety check on every clip before approval
-- Runs entirely on a local GPU with Python, FFmpeg and faster-whisper, plus a browser-based studio to review, edit and approve
+[Try the desktop demos](https://marzuk-portfolio.vercel.app/engineering#pyxi) · [Get Pyxi for Windows](https://www.heypyxi.com/) · [Explore the source](https://github.com/marzukchowdhury/Pyxi)
 
-## Tools I use
+<details>
+<summary><strong>Inside Pyxi</strong> · How it points, draws and hands back control</summary>
 
-TypeScript · Node.js · Python · Next.js · Playwright · LangGraph · Electron · Convex · Stripe · RAG · FFmpeg · faster-whisper · REST APIs and webhooks · Vitest · PyTorch · Hugging Face (PEFT, TRL) · OpenAI, Gemini and open models · Claude Code daily
+**Pointing.** I pair a screenshot with the Windows UI Automation tree. The model picks a numbered control and Pyxi uses its actual screen bounds. A marker like `[point:12]` tells the overlay when to draw the arrow as Pyxi speaks.
 
-## Get in touch
+[![An illustrative speech cue points to the Export button using control ID 12.](assets/pointing.svg)](https://github.com/marzukchowdhury/Pyxi#architecture)
 
-- Email: marzukchowdhury23@gmail.com
-- LinkedIn: [marzuk-chowdhury-741a951b7](https://www.linkedin.com/in/marzuk-chowdhury-741a951b7)
-- Open to applied AI, technical support and finance-systems roles in Canada (open work permit, no sponsorship needed)
+**Drawing.** The model describes shapes, connections and narrated steps in a typed scene. My React Three Fiber renderer decides where the parts go and how they move. A follow-up like “show me the inside” edits the same scene.
+
+[![Pyxi explains how a processor works by separating its layers in 3D.](assets/processor.svg)](https://marzuk-portfolio.vercel.app/engineering#pyxi)
+
+**Control.** Pyxi asks before using the mouse or keyboard. Moving the mouse or pressing <kbd>Esc</kbd> interrupts it. Browser jobs run through [Otto](https://github.com/marzukchowdhury/otto), which records each step so Pyxi can replay the job as a walkthrough.
+
+[Architecture](https://github.com/marzukchowdhury/Pyxi#architecture) · [Windows controls](https://github.com/marzukchowdhury/Pyxi/blob/main/src/pyxi/screen/uia.py) · [3D scene schema](https://github.com/marzukchowdhury/Pyxi/blob/main/src/pyxi/scenes/spec.py)
+
+</details>
+
+## In development
+
+**[Otto](https://github.com/marzukchowdhury/otto)** · My browser agent uses LangGraph and Playwright to plan, act and verify each step. [Compare four models on seven tasks](https://marzuk-portfolio.vercel.app/engineering#otto).
+
+**[SolomindLM](https://github.com/samintisar/SolomindLM)** · I worked with [Samin Tisar](https://github.com/samintisar) on source ingestion, prompts and research chat. [Trace an answer to its sources](https://marzuk-portfolio.vercel.app/engineering#solomindlm).
+
+**[RaidWorthy](https://marzuk-portfolio.vercel.app/engineering#raidworthy)** · I built a local video pipeline that finds highlights in hours of footage, follows the speaker and reframes clips for vertical video. The code is private.
+
+---
+
+I spent **8+ years in [accounting](https://marzuk-portfolio.vercel.app/)** and led a team that processed nearly 4,000 invoices a month. That’s where I learned to follow a number back to its source. It’s also why I care about those 73 bikes.
+
+**Open to applied AI engineering roles in Canada.** [Get in touch →](mailto:marzukchowdhury23@gmail.com)
